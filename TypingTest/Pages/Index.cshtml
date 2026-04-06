@@ -1,0 +1,64 @@
+@page
+@model TypingTest.Pages.IndexModel
+@{
+    ViewData["Title"] = "Prueba de Mecanografía";
+}
+
+<div class="container">
+    <header class="header">
+        <h1>Prueba de Mecanografía</h1>
+        <p>Escribe las palabras lo más rápido que puedas durante 1 minuto</p>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-value" id="time">1:00</div>
+            <div class="stat-label">Tiempo</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="wpm">0</div>
+            <div class="stat-label">PPM</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="accuracy">100%</div>
+            <div class="stat-label">Precisión</div>
+        </div>
+    </div>
+
+    <div class="typing-area">
+        <div id="focus-prompt" class="focus-prompt">
+            Haz clic aquí o presiona cualquier tecla para comenzar
+        </div>
+        
+        <div id="text-display" class="text-display"></div>
+    </div>
+
+    <div id="results-panel" class="results-panel">
+        <h2>Resultados</h2>
+        <div class="results-grid">
+            <div class="result-card highlight">
+                <div class="result-value" id="result-wpm">0</div>
+                <div class="result-label">Palabras por Minuto</div>
+            </div>
+            <div class="result-card">
+                <div class="result-value" id="result-accuracy">0%</div>
+                <div class="result-label">Precisión</div>
+            </div>
+            <div class="result-card">
+                <div class="result-value" id="result-correct">0</div>
+                <div class="result-label">Palabras Correctas</div>
+            </div>
+            <div class="result-card">
+                <div class="result-value" id="result-incorrect">0</div>
+                <div class="result-label">Palabras Incorrectas</div>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="restart-btn" class="btn btn-primary">Reiniciar</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/site.js"></script>
+}
